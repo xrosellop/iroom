@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html manifest="cache.manifest">
+  <head> <meta charset="utf-8">
+    <title>Prcatica 2 - Config Room</title>
+	<link rel="stylesheet" href="css/estilos.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	</head>
+		<script src="datos.js"></script>
+		<script>
+		
+		/* función para recuperar el nombre de Local Storage */
+		window.addEventListener('DOMContentLoaded', function() {
+            // 1. Obtener el dato del Local Storage
+            const nombreUsuario = localStorage.getItem('fname'); // 'usuario' es la clave que usaste para guardar
+
+            // 2. Verificar si el dato existe y actualizar la página
+            if (nombreUsuario) {
+				const nombreStorage = localStorage.getItem('nombreUsuario');
+                document.getElementById('idInf').innerHTML= "Hola " + nombreUsuario + " : Bienvenido a smartroom.";
+            } else {
+                document.getElementById('idInf').innerHTML = "¡Hola! ¿Eres nuevo?";
+            }
+        });
+		
+		//SCRIPT PARA CALCULAR Y MOSTRAR LA DIFERENCIA ENTRE TEMPERATURAS
+		let max = document.getElementById("tempMaxima");
+		let min = document.getElementById("tempMinima");
+		max.addEventListener("onchange", calculaDifTemp, true); //activamos el listener de temperatura máxima
+		min.addEventListener("onchange", calculaDifTemp, true); //activamos el listener de temperatura mínima
+		
+		function calculaDifTemp() {			
+			let tMax = Number(document.getElementById("tempMaxima").value); //recuperamos el vaor de temp. max.
+			let tMin = Number(document.getElementById("tempMinima").value); //recuperamos el vaor de temp. mín.
+			//hay que tener en cuenta que si el valor de temp. min. es negativo, en realidad debemos sumar.
+			if (tMax > 45 || tMin > 45 || tMax< -20 || tMin < -20)
+				alert ("La temperatura debe estar entre -20 y 45");
+			if (tMax > tMin){
+				document.getElementById("difTemp").innerHTML = tMax - tMin; //mostramos la suma
+			}else{
+				alert("La temperatura mínim ( " + tMin + " ) es superior o igual a la máxima ( " + tMax + " )."); //si el valor de temp min. es mayor que la de temp. max. mostramos una alerta
+			}
+			
+		}
+	</script>
+	<body>
+		<div id="contenedor" class="contenedor">         
+			<!-- CABECERA -->
+			<div id="cabecera" class="cabecera">
+				<span>Room configuration</span>
+			</div>
+			<!-- MENÚ -->
+			<nav> 
+				<div class="menu">
+				<ul>
+					<li><a href="index.html"><i class="fa fa-solid fa-house"></i> Inicio</i></a></li>
+					<li><a href="config.html"><i class="fa fa-thin fa-screwdriver-wrench"></i> Configuración</i></a></li>
+					<li><a href="minombre.html"><i class="fa fa-pencil" title="Edit"></i> Nombre</a></li>
+				</ul>
+				</div>
+				<div id="idInf" class="inf"></div>
+			</nav>
+			<!-- CONTENIDO DE LA PÀGINA -->
+			<form>
+			<div class="contenedorGrid">
+				<div class="area1">
+					<h3>Datos de la habitación</h3>
+					<label>País <input class="caja" list="paises" name="pais" /></label>
+						<datalist id="paises">
+							<option value="España"></option>
+							<option value="Portugal"></option>
+							<option value="Francia"></option>
+							<option value="Italia"></option>
+							<option value="Grecia"></option>
+							<option value="Alemania"></option>
+							<option value="Nueva York"></option>
+							<option value="San Francisco"></option>
+							<option value="Brasil"></option>
+							<option value="Egipto"></option>
+							</datalist>
+					<label>Ciudad <input type="text" name="ciudad" /></label>
+					<label>Coordenadas GPS <input type="text" name="gps" /></label>
+					<label>Mapa URL <input type="url" name="url" /><span class="validity"></span></label>
+					<label for="archivo" class="btnFoto">Foto<!-- <input type="text" name="foto" /> --><input type="file" id="archivo" name="foto" accept="image/*"></label>
+					<label>Password <input type="password" name="psw" id="psw" class="" maxlength="50"></label>
+					<button class="btnHabitacion" onclick="validarPsw()">Enviar datos</button> <!-- validarPsw() es una funciona dentro del archivo datos.js Esta función valida el password y si es correcto pasará los datos a otra función para que los procese. -->
+				</div>	
+				<div class="area2">
+					<h3>Seleccione los sensores</h3>
+					<p>
+					<label><input type="checkbox" id="idTemp" value="temperatura" />Temperatura:</label><br>
+					<label><input type="checkbox" id="idHumedad" value="humedad" />Humedad:</label><br>
+					<label><input type="checkbox" id="idSonido" value="sonido" />Nivel de sonido:</label><br>
+					<label><input type="checkbox" id="idLuz" value="luz" />Nivel de luz:</label><br>
+					<label><input type="checkbox" id="idMovimiento" value="movimiento" />Movimiento:</label><br>
+					</p>
+					<h3>Configure Alertas</h3>
+					<div class="alertas">
+						<div class="valores">
+							<label for="tempMaxima">Temperatura máxima</label><br>
+							<input type="number" id="tempMaxima" name="tempMax" min="-20" max="45" value="0" onchange="calculaDifTemp()"><br>
+							<label for="tempMinima">Temperatura mínima</label><br>
+							<input type="number" id="tempMinima" name="tempMinima" min="-20" max="45" value="0" onchange="calculaDifTemp()"><br>
+						</div>
+						<div class="diferenciaTemp">
+							<label class="difTemp">Dif. Temp.</label>
+							<label id="difTemp"> </label>
+						</div>
+					</div>
+				</div>				
+			</div>
+			</form>
+			<!-- PIE -->
+			<div id="pie" class="pie">
+				<span><a href="index.html"><i class="fa fa-solid fa-house"></i> Inicio</i></a></span>
+			</div>
+		</div>
+	</body>
+</html>
