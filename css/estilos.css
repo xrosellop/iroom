@@ -1,0 +1,410 @@
+/******************************/
+/****** ESTILOS COMUNES *******/
+
+body {
+	background: #f4f6fa;
+	font-family: 'Segoe UI', Arial, sans-serif;
+	color: #222;
+	}
+.contenedor{
+	margin-top: 30px;
+	width: 900px;
+	margin: 30px auto;
+	background: #f9f9fb;
+	border-radius: 16px; /* Añadimos bordes redondeados */
+	box-shadow: 0 4px 24px rgba(60,60,90,0.08); /* Añadimos sombra al contenedor */
+	padding-bottom: 24px;
+}
+
+.cabecera{
+	background: linear-gradient(90deg, #283e51 0%, #485563 100%); /* Hacemos un fondo degrdado horizontal */
+	color: #fff;
+	text-align: center;
+	font-size: 2.2rem;
+	font-weight: bold;
+	width: 100%;
+	margin-bottom: 0px;
+	border-radius: 16px 16px 0 0;
+	letter-spacing: 1px; /* Se añade un espaciado entre letras */
+	box-shadow: 0 2px 8px rgba(40,62,81,0.2); /* Añadimos sombra al contenedor */
+	padding: 24px 0 16px 0;
+	text-shadow: 0 2px 8px rgba(146,199,246,0.5); /* Añadimos una sombra clara al texto */
+	}
+
+.pie{
+	clear:both;
+	background-color:gray;
+	color:white;
+	text-align: center;
+	font-weight: bold;
+	width: 100%;
+	}
+	
+.pie a{
+	color: white;
+}
+
+.pie a:hover {
+	background-color: #485563;
+	color: #7DC3FF;
+	}
+
+/**********************************************/
+/********* ESTILO PÁGINA index.html ***********/
+
+nav {
+	display: flex; /* Propiedad para que un elemento pueda alterar sus dimensiones y ocupar espacio diponible */
+	justify-content: space-between;
+	align-items: center;
+	margin: 0 0 0 0;
+	padding: 8px 10px ;
+	}
+	
+.menu{
+	border-radius: 8px;
+	width: 58%;
+	float:left;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	}
+
+.menu ul {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	background: #283e51;
+	border-radius: 5px;
+	}
+
+.menu li {
+	float: left;
+	}
+
+.menu li a {
+	display: block;
+	color: white;
+	background: #283e51;
+	text-align: center;
+	padding: 6px;
+	text-decoration: none;
+	border-radius: 5px;
+	cursor: pointer; /* Al poner el curor enciam del botón, este cambia por una mano */
+	transition: background-color 0.3s ease; /* Transición suave al pasar el cursor */
+}
+
+.menu li a:hover {
+	background-color: #485563;
+	color: #7DC3FF;
+	}
+	
+/* Estilo para los iconos del menú - Font Awesome*/
+.menu-principal i {
+  margin-left: 5px; /* Espacio entre el texto y el icono */
+  font-weight: 900;
+}	
+
+.menu .icono-home::before {
+  content: "\f015"; /* Código de Font Awesome para casa */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  color: blue; /* Color del icono */
+}
+	
+.inf{
+	flex: 1;
+	background: #fff;
+	text-align: left;
+	color: #283e51;
+	padding: 6px;
+	border-radius: 8px;
+	box-shadow: 0 1px 4px rgba(60,60,90,0.04);
+	font-weight: 500;
+	font-size: 1rem;
+	min-width: 180px;
+	float: right;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	width: 40%;
+	}
+	
+.contenido{
+	clear: both;
+	display: flex;
+	justify-content: center; /* Centra horizontalmente */
+
+	}
+.habitacion{
+	background: #e3eafc;
+	color: #283e51;
+	text-align: center;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	align-items: center;
+	float: left;
+	font-weight: bold;
+	width: 45%;
+	height: 300px; /* damos una altura para ver la caja en el ejemplo, cuando tenga contenido puede quitarse para que se ajuste al contenido */
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(60,60,90,0.06);
+	padding: 18px 16px;
+	font-size: 1.1rem;
+	box-sizing: border-box;
+	}
+	
+.sensores{
+	background: #fbeee6;
+	font-weight: bold;
+	color: #a15c1b;
+	text-align: center;
+	display: flex;
+	align-items: flex-start;
+	align-items: center;
+	float: right;
+	width: 45%;
+	height: 300px; /* damos una altura para ver la caja en el ejemplo, cuando tenga contenido puede quitarse para que se ajuste al contenido */
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(60,60,90,0.06);
+	padding: 18px 16px;
+	font-size: 1.1rem;
+	box-sizing: border-box;
+	margin-left: 5px;
+	margin-bottom: 10px;
+	justify-content: center;
+	}	
+
+.habitacion span{
+	text-align: center;
+	width: 120px;
+}	
+
+.sensores span{
+	text-align: center;
+	width: 120px;
+}	
+		
+
+
+/************************************************/	
+/********** ESTILO PÁGINA config.html ***********/
+		
+.contenedorGrid {
+	display: grid;            /* Usa grid layout para organizar los elementos hijos */
+	display: flex;
+	justify-content: center; /* Centra horizontalmente */
+	margin: auto;             /* Centra el grid horizontalmente */
+	width: 100%;              /* Ocupa todo el ancho del contenedor padre */
+	grid-template-columns: 50% 1fr; /* Dos columnas: la primera ocupa el 50%, la segunda el resto */
+	justify-content: center; /* Centra horizontalmente */
+	}
+
+.area1 {
+	display: flex;
+	flex-flow: row wrap;      /* Los elementos se colocan en fila y pueden saltar a la siguiente línea */
+	justify-content: center; /* Centra horizontalmente */
+	background: #e3eafc;
+	color: #283e51;
+	text-align: left;
+	font-weight: bold;
+	width: 90%;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(60,60,90,0.06);
+	padding: 18px 16px;
+	font-size: 1.1rem;
+	box-sizing: border-box;
+	align-items: flex-start;
+	margin:10px 10px 10px 10px;
+	float: left;
+	}
+
+.area1 label {
+	display: flex;            /* Flexbox para alinear label e input en una línea */
+	margin-left: 20px;        /* Margen izquierdo para separar del borde */
+	width: 100%;              /* Ocupa todo el ancho disponible */
+	}
+
+.area1 input {
+	flex: 1;                  /* El input crece para ocupar el espacio restante del label */
+	min-width: 0;             /* Permite que el input se reduzca si es necesario */
+	width: 100%;              /* Ocupa todo el ancho disponible dentro del label */
+	box-sizing: border-box;   /* Incluye el padding y el borde en el ancho total */
+	margin-left: 10px;        /* Espacio entre el texto del label y el input */
+	margin-right: 10px;       /* Espacio a la derecha del input */
+	}
+		
+.area1 h3 {
+	width: 100%;
+	text-align: center;
+	margin: 0 0 0 0px;
+	}
+
+::file-selector-button {
+  border-radius: 5px;
+  padding: 4px 6px;
+  background-color: #283e51;
+  color: white;
+}
+
+::file-selector-button:hover {
+  background-color: #485563;
+  color: #7DC3FF;
+  cursor: pointer;
+}
+		
+.btnHabitacion{
+	margin-top: 20px; /* Separación respecto al anterior elemento */
+	margin-bottom: 20px; /* Separación respecto al siguiente elemento */
+    background-color: #283e51; 
+    color: white; 
+    padding: 12px 24px; /* Espaciado interno */
+    border: none; /* Sin borde */
+    border-radius: 8px; /* Esquinas redondeadas */
+    font-size: 16px; 
+    cursor: pointer; /* Al poner el curor enciam del botón, este cambia por una mano */
+    transition: background-color 0.3s ease; /* Transición suave al pasar el cursor */
+    }
+
+.btnHabitacion:hover {
+    background-color: #485563; /* Color de fondo al pasar el cursor */
+	color: #7DC3FF;
+    }
+	
+.area2 {
+	display: flex;            /* Usa flexbox para los elementos internos */
+	flex-flow: row wrap;      /* Los elementos se colocan en fila y pueden saltar a la siguiente línea */
+	background: #fbeee6;
+	font-weight: bold;
+	color: #a15c1b;
+	text-align: left;
+	width: 90%;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(60,60,90,0.06);
+	padding: 18px 16px;
+	font-size: 1.1rem;
+	box-sizing: border-box;
+	align-items: flex-start;
+	margin-top:10px;
+	margin-bottom:10px;
+	float: right;
+	}
+		
+.area2 h3 {
+	width: 100%;
+	text-align: center;
+	margin: 0 0 0 0px;
+	}
+		
+.area2 label{
+	margin-left: 20px;
+	font-weight: bold;
+	width: 100%;
+	}
+		
+.area2 input[type="text"]{
+	width: 40px;
+	margin-left: 20px;
+	}
+		
+.area2 input[type="checkbox"] {
+		margin-right: 20px;
+	}
+	
+.alertas{
+	display: flex;
+	align-items: center; /* alinea verticalmente */
+	width: 100%;
+}
+
+.valores{
+	float: left;
+	width: 60%;
+}
+	
+.diferenciaTemp{
+	float:left;	
+	border: 1px solid #a15c1b;
+	width: 30%;
+	text-align: center;
+	padding: 5px 10px 5px 0;
+	flex: 1;
+}
+
+input:invalid {
+  outline: 2px solid red;
+}
+
+input:focus:valid {
+  outline: 2px solid green;
+}
+
+input + span {
+  padding: 0 0.3rem;
+}
+
+input:invalid + span::after {
+  content: "✖";
+  color: red;
+}
+
+input:valid + span::after {
+  content: "✓";
+  color: green;
+}
+
+/**********************************/
+/***** ESTILO minosbre.html *******/
+.contenido{
+	display: flex;
+	flex-flow: row wrap;  
+	justify-content: center; /* Centra horizontalmente */
+	}
+.principal{
+	display: flex; /* Habilita Flexbox */
+	flex-flow: row wrap; 
+	justify-content: center; /* 2. Centra horizontalmente */
+	align-items: center; /* 3. Centra verticalmente */
+	height: 200px; /* Necesita una altura para centrar verticalmente */
+	margin-top: 0px;
+	float: left;
+	text-align: left;
+	background-color:#e3eafc;
+	color: #283e51;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(60,60,90,0.06);
+	font-weight: bold;
+	width: 60%;
+	height:200px;
+	margin-top:10px;
+	margin-bottom: 10px;
+	}
+		
+.principal label{
+	margin-top: 50px;
+	margin-left: 30px;
+	}
+		
+.principal input{
+	flex: 1; 
+	margin-left: 10px;
+	width: 200px;
+	}
+		
+.boton{
+	flex 1;
+    background-color: #485563; 
+    color: white;
+	margin-left: 20px;
+    padding: 12px 24px; /* Espaciado interno */
+    border: none;
+    border-radius: 8px; /* Esquinas redondeadas */
+    font-size: 16px;
+    cursor: pointer; /* Cambia el cursor a mano */
+    transition: background-color 0.3s ease; /* Transición suave al pasar el cursor */
+    }
+
+ .boton:hover {
+	background-color: #283e51; /* Color de fondo al pasar el cursor */
+	color: #7DC3FF;
+    }
+		
