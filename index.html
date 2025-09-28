@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html manifest="cache.manifest">
+  <head> <meta charset="utf-8">
+    <title>Práctica punto 2 - Index</title>
+	<link rel="stylesheet" href="css/estilos.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<script>
+		/* función para recuperar el nombre de Local Storage */
+		window.addEventListener('DOMContentLoaded', function() {
+            // 1. Obtener el dato del Local Storage
+            const nombreUsuario = localStorage.getItem('fname'); // 'usuario' es la clave que usaste para guardar
+
+            // 2. Verificar si el dato existe y actualizar la página
+            if (nombreUsuario) {
+				const nombreStorage = localStorage.getItem('nombreUsuario');
+                document.getElementById('idInf').innerHTML= "Hola " + nombreUsuario + " : Bienvenido a smartroom.";
+            } else {
+                document.getElementById('idInf').innerHTML = "¡Hola! ¿Eres nuevo?";
+            }
+        });
+	</script>
+	</head>
+	<body>
+		<div id="contenedor" class="contenedor">   
+			<!-- CABECERA -->
+			<div id="cabecera" class="cabecera">
+				<span>Smart Room Proyect</span>
+			</div>
+			<!-- MENÚ -->
+			<nav> 
+				<div class="menu">
+				<ul>
+					<li><a href="index.html"><i class="fa fa-solid fa-house"></i> Inicio</i></a></li>
+					<li><a href="config.html"><i class="fa fa-thin fa-screwdriver-wrench"></i> Configuración</i></a></li>
+					<li><a href="minombre.html"><i class="fa fa-pencil" title="Edit"></i> Nombre</a></li>
+				</ul>
+				</div>
+				<div id="idInf" class="inf"></div>
+			</nav>
+			<!-- CONTENIDO DE LA PÀGINA -->
+			<div class="contenido">
+				<div id="habitacion" class="habitacion">
+					<span>Datos de la Habitación</span><br>
+				</div>
+				<div id="sensores" class="sensores">
+					<span>Datos de los Sensores</span><br>
+				</div>
+			</div>
+			<!-- PIE -->
+			<div id="pie" class="pie">
+				<span><a href="index.html"><i class="fa fa-solid fa-house"></i> Inicio</i></a></span>
+			</div>
+		</div>
+	</body>
+</html>
